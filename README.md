@@ -84,3 +84,7 @@ Other AOSP-derived ROMs and Android branches still need their own build validati
 - OEM-signed APKs must remain presigned; do not re-sign them.
 - `moto-settings` is an optional shared-library dependency of the camera app. In the reference build it is supplied by the separate Motorola Settings/Dolby integration; this repo does not duplicate that integration.
 - Do not disable SELinux or grant broad privileged-app permissions to make the camera work.
+
+## Repo manifest users
+
+For repo-managed source trees, copy local_manifests/moto-camera3.xml into the source tree's .repo/local_manifests/ directory, then run repo sync. This manifest fetches only the camera integration repository; the matching lyriq device and proprietary vendor projects must be present separately.

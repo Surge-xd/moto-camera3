@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <remote name="moto-github" fetch="https://github.com/" />
+    <project
+        name="Surge-xd/moto-camera3"
+        path="device/motorola/lyriq/moto-camera3"
+        remote="moto-github"
+        revision="main" />
+</manifest>
