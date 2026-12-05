@@ -23,3 +23,17 @@ The policy overlay in this repository expects the standard Android HAL attribute
 ## Firmware baseline
 
 Reference proprietary source: Motorola Edge 40 XT2303-2, RETBR, Android 15, `V1TLS35.73-60-3-14`. Camera blobs from another SKU or firmware build may have different signatures, package manifests, tuning profiles or HAL interfaces. Re-run the extraction and build validation for each source firmware.
+
+## Required init interface correction
+
+The stock `vendor/etc/init/motorola.hardware.camera.imgtuner.aidl-service.rc` from the reference firmware advertises an obsolete AIDL interface name (`android.hardware.camera.imgtuner.aidl.IImageTuner/default`). The service manifest and the working SELinux service context use `motorola.hardware.camera.imgtuner.aidl.IImageTuning/default`.
+
+Apply the included vendor-only patch to the matching vendor repository:
+
+```bash
+./apply-vendor-patches.sh /path/to/vendor/motorola/lyriq
+```
+
+The helper is safe to re-run: it detects when the patch is already applied. This patch changes only the `interface aidl` declaration in the Image Tuning service init rc file; it does not touch Dolby or other vendor components.
+
+The matching lyriq vendor tree already carries the camera provider/HAL, Image Tuning service binary, VINTF manifest, MediaTek ISP libraries, sensor tuning, and OV50A Slow Motion feature blobs. Do not duplicate those proprietary files in this repository. Builders must use a complete, firmware-matched vendor tree.

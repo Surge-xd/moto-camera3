@@ -1,0 +1,11 @@
+diff --git a/proprietary/vendor/etc/init/motorola.hardware.camera.imgtuner.aidl-service.rc b/proprietary/vendor/etc/init/motorola.hardware.camera.imgtuner.aidl-service.rc
+index 3cf90cd..1f9daea 100644
+--- a/proprietary/vendor/etc/init/motorola.hardware.camera.imgtuner.aidl-service.rc
++++ b/proprietary/vendor/etc/init/motorola.hardware.camera.imgtuner.aidl-service.rc
+@@ -1,5 +1,5 @@
+ service imgtuner-hal /vendor/bin/hw/motorola.hardware.camera.imgtuner.aidl-service
+-    interface aidl android.hardware.camera.imgtuner.aidl.IImageTuner/default
++    interface aidl motorola.hardware.camera.imgtuner.aidl.IImageTuning/default
+     class hal
+     user camera
+     group camera vendor_apusys

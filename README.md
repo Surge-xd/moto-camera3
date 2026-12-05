@@ -88,3 +88,5 @@ Other AOSP-derived ROMs and Android branches still need their own build validati
 ## Repo manifest users
 
 For repo-managed source trees, copy local_manifests/moto-camera3.xml into the source tree's .repo/local_manifests/ directory, then run repo sync. This manifest fetches only the camera integration repository; the matching lyriq device and proprietary vendor projects must be present separately.
+
+The lyriq vendor tree also needs the small Image Tuning AIDL init-interface correction documented in [`docs/vendor-dependencies.md`](docs/vendor-dependencies.md). Apply it with `./apply-vendor-patches.sh /path/to/vendor/motorola/lyriq`. The patch changes only the Image Tuning service interface declaration.
