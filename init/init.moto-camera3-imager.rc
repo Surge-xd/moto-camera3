@@ -1,0 +1,5 @@
+on post-fs-data
+    mkdir /data/vendor/misc 0771 system system
+    mkdir /data/vendor/misc/imager 0771 camera system
+    mkdir /data/vendor/misc/imager/metadata 0771 camera camera
+    mkdir /mnt/vendor/persist/camera/iqtuning 0771 camera camera

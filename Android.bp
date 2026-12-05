@@ -1,0 +1,102 @@
+// Motorola Edge 40 stock camera and image-tuning integration.
+// OEM blobs are extracted locally under proprietary/ and are not tracked by Git.
+
+java_import {
+    name: "com.motorola.motosignature",
+    jars: ["proprietary/framework/com.motorola.motosignature.jar"],
+    installable: false,
+}
+
+java_import {
+    name: "moto-core_services",
+    jars: ["proprietary/framework/moto-core_services.jar"],
+    installable: false,
+}
+
+java_import {
+    name: "com.motorola.imager.v",
+    jars: ["proprietary/framework/com.motorola.imager.v.jar"],
+    installable: false,
+}
+
+java_import {
+    name: "com.motorola.libimgTuner",
+    jars: ["proprietary/framework/com.motorola.libimgTuner.jar"],
+    installable: false,
+}
+
+cc_prebuilt_library_shared {
+    name: "libimgTuner_jni.motoimagetuner",
+    owner: "motorola",
+    // The stock JNI blob imports private HIDL and vendor AIDL libraries.
+    // Keep ELF dependency checks disabled, matching the working lyriq import.
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/lib64/libimgTuner_jni.motoimagetuner.so"],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+android_app_import {
+    name: "MotoSignatureApp",
+    apk: "proprietary/prebuilt/MotoSignatureApp.apk",
+    presigned: true,
+    preprocessed: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    uses_libs: ["com.motorola.motosignature"],
+    enforce_uses_libs: false,
+}
+
+android_app_import {
+    name: "MotCamera4",
+    apk: "proprietary/prebuilt/MotCamera4.apk",
+    presigned: true,
+    preprocessed: true,
+    privileged: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    uses_libs: ["com.motorola.motosignature"],
+    optional_uses_libs: [
+        "moto-settings",
+        "moto-core_services",
+        "androidx.window.extensions",
+        "androidx.window.sidecar",
+    ],
+    enforce_uses_libs: false,
+}
+
+android_app_import {
+    name: "MotCamera3AI",
+    apk: "proprietary/prebuilt/MotCamera3AI.apk",
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "ImagerTuningV",
+    apk: "proprietary/prebuilt/ImagerTuning-V.apk",
+    presigned: true,
+    preprocessed: true,
+    privileged: true,
+    system_ext_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    uses_libs: ["com.motorola.libimgTuner"],
+    enforce_uses_libs: false,
+}
