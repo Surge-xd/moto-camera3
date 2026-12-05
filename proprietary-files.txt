@@ -1,0 +1,11 @@
+# ADB source path                                             repository-relative destination
+/product/priv-app/MotCamera4/MotCamera4.apk                  proprietary/prebuilt/MotCamera4.apk
+/product/app/MotCamera3AI/MotCamera3AI.apk                    proprietary/prebuilt/MotCamera3AI.apk
+/system_ext/priv-app/ImagerTuningV/ImagerTuningV.apk          proprietary/prebuilt/ImagerTuning-V.apk
+/system/app/MotoSignatureApp/MotoSignatureApp.apk             proprietary/prebuilt/MotoSignatureApp.apk
+/product/overlay/MotoSettingsProviderOverlayDPPCamera.apk     proprietary/prebuilt/MotoSettingsProviderOverlayDPPCamera.apk
+/system/framework/com.motorola.motosignature.jar               proprietary/framework/com.motorola.motosignature.jar
+/system/framework/moto-core_services.jar                      proprietary/framework/moto-core_services.jar
+/system_ext/framework/com.motorola.imager.v.jar               proprietary/framework/com.motorola.imager.v.jar
+/system_ext/framework/com.motorola.libimgTuner.jar            proprietary/framework/com.motorola.libimgTuner.jar
+/system_ext/lib64/libimgTuner_jni.motoimagetuner.so           proprietary/lib64/libimgTuner_jni.motoimagetuner.so

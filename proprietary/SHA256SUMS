@@ -1,0 +1,13 @@
+# SHA-256 reference values for the XT2303-2 RETBR Android 15 camera baseline.
+# Paths are relative to the proprietary/ directory. These checksums verify
+# extracted files; the blobs themselves are not distributed in this repository.
+f3d7d373a9cf3ca2ec05b0c62aad70c8af8ce218cbfa669d992061f3ea9f4f32  framework/com.motorola.imager.v.jar
+76cbf8fa041d5ba6892ae519778658e2e586eb386a06845ceff348219abf2895  framework/com.motorola.libimgTuner.jar
+e11a9c65905bf32aa0bda2f45f1f0d5f4a94aff05c632a220ca705f52c716b1e  framework/com.motorola.motosignature.jar
+ea5657020e0be6d2abb1e8b9e35b6b817975cd715f3706a1125a7fe559876f21  framework/moto-core_services.jar
+8eff25a59448ec4007d48ad1eff74d65b0c112840e75970e12b446f2976d3c09  lib64/libimgTuner_jni.motoimagetuner.so
+9394e231667c5639634d85c46ac1b0c418703feaf72ef86572baf2bc07ead824  prebuilt/ImagerTuning-V.apk
+2d1c303468e7ce1b34d71c32132d91431e958231048626f18c0eaca031c9e735  prebuilt/MotCamera3AI.apk
+3d4471665f309064e8ca27cd3cc95f4f591a55f9d69969a8a11b29431aba332e  prebuilt/MotCamera4.apk
+470dc68313a96db334dd91ff6b2b7907eea94bdd9d7f05fe06ef8a4711bd060a  prebuilt/MotoSettingsProviderOverlayDPPCamera.apk
+70b64c6f8cf60898570078aa2ebb644b1bcfed17fa76cd57112f7841a332afe6  prebuilt/MotoSignatureApp.apk

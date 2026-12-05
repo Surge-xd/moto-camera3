@@ -1,0 +1,4 @@
+This repository contains community-authored Android build integration and policy glue.
+Motorola, Moto, Moto Camera, and related product names are trademarks of their respective owners.
+No Motorola APKs, proprietary framework jars, native libraries, firmware, or vendor binaries are distributed here.
+Each user is responsible for obtaining and extracting proprietary files from firmware they are authorized to use.
