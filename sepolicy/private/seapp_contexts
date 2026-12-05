@@ -1,0 +1,4 @@
+# Match Motorola's stock moto_app data labeling for the Camera stack.
+user=_app seinfo=moto_camera name=com.motorola.camera3 domain=moto_camera_app type=app_data_file levelFrom=user
+user=_app seinfo=moto_camera name=com.motorola.imagertuning_v domain=moto_camera_app type=app_data_file levelFrom=user
+user=_app seinfo=moto_camera name=com.motorola.camera3.content.ai domain=moto_camera_app type=app_data_file levelFrom=user

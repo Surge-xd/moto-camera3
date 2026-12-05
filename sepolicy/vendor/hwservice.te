@@ -1,0 +1,2 @@
+# Legacy Motorola Image Tuning HIDL service type.
+type hal_imagetuner_hwservice, hwservice_manager_type, protected_hwservice;

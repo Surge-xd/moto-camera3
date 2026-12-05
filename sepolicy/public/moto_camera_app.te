@@ -1,0 +1,5 @@
+# Motorola's stock Camera stack runs as one dedicated app domain.
+# Expose the domain to vendor policy for the narrowly-scoped imager data access.
+type moto_camera_app, domain, coredomain;
+app_domain(moto_camera_app)
+hal_client_domain(moto_camera_app, hal_imagetuner)

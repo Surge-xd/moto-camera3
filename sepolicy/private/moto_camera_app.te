@@ -1,0 +1,21 @@
+# Motorola camera packages use the normal Android app API services.
+# Keep this scoped to app_api_service; the domain also hosts a non-privileged product app.
+allow moto_camera_app app_api_service:service_manager find;
+
+# The stock camera opens CameraService through the public media.camera service.
+allow moto_camera_app cameraserver_service:service_manager find;
+
+# Motorola camera queries the phone and subscription services for SIM metadata.
+allow moto_camera_app radio_service:service_manager find;
+
+# Moto Camera uses MediaRecorder through the native media.player service.
+allow moto_camera_app mediaserver_service:service_manager find;
+
+# Moto Camera video recording queries AudioPolicy and AudioFlinger.
+allow moto_camera_app audioserver_service:service_manager find;
+
+# Moto Camera uses MediaExtractor while handling captured video and gallery content.
+allow moto_camera_app mediaextractor_service:service_manager find;
+
+# The stock camera reads audio configuration properties for camera sound/audio behavior.
+get_prop(moto_camera_app, audio_config_prop)

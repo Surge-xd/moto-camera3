@@ -1,0 +1,2 @@
+# Motorola image-tuning HAL client/server attributes.
+hal_attribute(imagetuner);

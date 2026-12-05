@@ -1,0 +1,24 @@
+# Motorola image-tuning HAL implementation.
+type hal_imagetuner_default, domain;
+type hal_imagetuner_default_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(hal_imagetuner_default)
+hal_server_domain(hal_imagetuner_default, hal_imagetuner)
+binder_use(hal_imagetuner_default)
+
+# Register the AIDL service and retain the legacy HIDL service label.
+hal_attribute_service(hal_imagetuner, hal_imagetuner_aidl_service)
+hal_attribute_hwservice(hal_imagetuner, hal_imagetuner_hwservice)
+
+# Match Motorola's HAL client/server IPC model.
+binder_call(hal_imagetuner_client, hal_imagetuner_server)
+binder_call(hal_imagetuner_server, hal_imagetuner_client)
+
+# Image tuning data and calibration state.
+rw_dir_file(hal_imagetuner, vendor_imager_data_file)
+rw_dir_file(moto_camera_app, vendor_imager_data_file)
+r_dir_file(moto_camera_app, vendor_imager_metadata_file)
+r_dir_file(hal_imagetuner_server, vendor_persist_camera_file)
+r_dir_file(hal_imagetuner_server, persist_data_file)
+allow hal_imagetuner hal_allocator_server:fd use;
+allow hal_imagetuner_default hidl_memory_hwservice:hwservice_manager find;

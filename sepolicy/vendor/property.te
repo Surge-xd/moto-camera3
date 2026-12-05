@@ -1,0 +1,2 @@
+# Vendor camera calibration / OTA tuning state.
+vendor_restricted_prop(vendor_mot_camera_prop);

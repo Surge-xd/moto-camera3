@@ -1,0 +1,2 @@
+# Motorola Image Tuning AIDL HAL service.
+type hal_imagetuner_aidl_service, protected_service, hal_service_type, service_manager_type;
