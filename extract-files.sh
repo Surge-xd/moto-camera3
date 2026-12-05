@@ -44,4 +44,4 @@ if ! (cd "$ROOT/proprietary" && sha256sum -c SHA256SUMS); then
     exit 1
 fi
 
-echo "Moto Camera blobs extracted and verified. Proprietary files remain untracked under proprietary/."
+echo "Moto Camera blobs extracted and verified under proprietary/."

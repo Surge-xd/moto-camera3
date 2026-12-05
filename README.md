@@ -12,17 +12,22 @@ A reusable integration layer for the stock Motorola Camera stack on the Motorola
 - An ADB extraction script, a source-to-destination blob manifest and SHA-256 reference hashes.
 - Device/vendor dependency notes and integration instructions.
 
-## Proprietary blobs are not hosted here
+## Private proprietary blob storage
 
-Motorola APKs, framework jars, JNI libraries, vendor HALs and sensor-tuning libraries are proprietary. This public repository does **not** redistribute those binaries. Each builder must extract the files from their own legally obtained XT2303-2 stock firmware/device. The exact paths, expected names and reference SHA-256 values are documented in [`proprietary-files.txt`](proprietary-files.txt) and [`proprietary/SHA256SUMS`](proprietary/SHA256SUMS).
+This repository is private and stores the stock Motorola camera APKs, framework jars, and Image Tuning JNI library under [`proprietary/`](proprietary/) using Git LFS. The binaries were extracted from the XT2303-2 RETBR Android 15 baseline and verified against [`proprietary/SHA256SUMS`](proprietary/SHA256SUMS).
 
-Connect a compatible source phone with USB debugging enabled, then run:
+Install Git LFS before cloning so the build receives the actual binary files rather than LFS pointer files:
 
 ```bash
-./extract-files.sh
+git lfs install
+git clone https://github.com/Surge-xd/moto-camera3.git
+cd moto-camera3
+git lfs pull
 ```
 
-The script writes blobs under `proprietary/`, which is ignored by Git. It verifies the extracted files against the reference hashes. If your firmware has different blob versions, do not blindly override the hashes; first verify package versions and compatibility.
+To refresh the blobs from a compatible source phone, connect it with USB debugging enabled and run `./extract-files.sh`. The script extracts the files listed in [`proprietary-files.txt`](proprietary-files.txt) and verifies their SHA-256 values. Review any changes before committing.
+
+The binaries remain proprietary Motorola software. Private repository access does not grant redistribution rights. Do not make this repository public, mirror the binaries, or redistribute them. Removing them from a later commit alone does not erase them from Git history.
 
 ## Add to an AOSP-derived build
 
@@ -31,6 +36,8 @@ Clone this repository into the device tree:
 ```bash
 git clone https://github.com/Surge-xd/moto-camera3.git device/motorola/lyriq/moto-camera3
 cd device/motorola/lyriq/moto-camera3
+git lfs pull
+# Optional: refresh the checked-in blobs from your own source device
 ./extract-files.sh
 ```
 
