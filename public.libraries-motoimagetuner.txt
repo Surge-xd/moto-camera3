@@ -1,1 +1,1 @@
-com.motorola.libimgTuner
+libimgTuner_jni.motoimagetuner.so
