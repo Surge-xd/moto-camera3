@@ -1,5 +1,5 @@
 # Reusable Motorola Camera 3 product integration.
-MOTO_CAMERA3_PATH := $(call my-dir)
+MOTO_CAMERA3_PATH := $(patsubst %/,%,$(dir $(lastword $(MAKEFILE_LIST))))
 PRODUCT_SOONG_NAMESPACES += $(MOTO_CAMERA3_PATH)
 
 PRODUCT_PACKAGES += \
